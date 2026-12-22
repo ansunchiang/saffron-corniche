@@ -45,12 +45,12 @@ export function buildStagedShot(q, tracks) {
     const focus = race.player;
     runTicks(race, fx, 360, { throttle: true, brake: false, steer: 0, drift: false, useItem: false });
     clearSpin(race);
-    const baseZ = 206 * SEGMENT_LENGTH;
+    const baseZ = 201 * SEGMENT_LENGTH;
     race.time = 46.84;
-    focus.z = baseZ; focus.x = -0.26; focus.lap = 1; focus.cp = 1;
+    focus.z = baseZ; focus.x = -0.3; focus.lap = 1; focus.cp = 1;
     focus.speed = focus.stats.maxSpeed * 1.05; focus.item = 'lantern'; focus.roulette = 0;
     const rivals = race.karts.filter((k) => k !== focus);
-    [[1180, 0.44], [2180, -0.34], [3200, 0.36], [-1250, -0.3], [-1900, 0.3]].forEach(([dz, x], i) => {
+    [[1650, -0.36], [2450, 0.34], [3300, -0.18], [-1250, -0.3], [-1900, 0.3]].forEach(([dz, x], i) => {
       const r = rivals[i]; r.z = wrapZ(baseZ + dz, L); r.x = x; r.lap = 1; r.cp = 1;
       r.speed = r.stats.maxSpeed * 0.96; r.drift = 1; r.driftCharge = 1.4; r.driftTier = 2; r.steerVis = 0.65;
     });
@@ -71,7 +71,7 @@ export function buildStagedShot(q, tracks) {
     const focus = race.player;
     runTicks(race, fx, 300, { throttle: true, brake: false, steer: 0, drift: false, useItem: false });
     clearSpin(race);
-    const baseZ = 882 * SEGMENT_LENGTH;
+    const baseZ = (q.track === 1 ? 915 : q.track === 2 ? 1280 : 882) * SEGMENT_LENGTH;
     race.time = 58.42;
     focus.z = baseZ; focus.x = -0.28; focus.lap = 1; focus.cp = 3;
     focus.speed = focus.stats.maxSpeed * 1.24; focus.item = 'orb'; focus.roulette = 0;
@@ -109,7 +109,7 @@ export function buildStagedShot(q, tracks) {
       const r = rivals[i]; r.lap = 2; r.cp = 7; r.z = wrapZ(lineZ + dz, L); r.x = x; r.speed = r.stats.maxSpeed * 0.96;
     });
     runTicks(race, fx, 6, { throttle: true, brake: false, steer: 0, drift: false, useItem: false });
-    addBanner(fx, '1ST PLACE — FINAL FINISH!', '#ffe03a', 2.5);
+    addBanner(fx, '1ST — FINISH!', '#ffe03a', 2.5);
     updateStandings(race);
     const cam = createChaseCamera(); updateChaseCamera(cam, focus, track, DT, true);
     return { screen: 'race', race, cam, fx, focus };

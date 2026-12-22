@@ -28,7 +28,7 @@ export const TRACKS = [
     ],
     shortcut: { from: 7, to: 9, side: 1, gain: 1.75, surface: 'steps', name: 'Stepped Alley' },
     itemRows: [[1, 0.25], [5, 0.12], [8, 0.5, [1.98]], [10, 0.45], [13, 0.35]],
-    pads: [[1, 0.28, 0.14], [2, 0.35, -0.45], [6, 0.3, 0.35], [7, 0.3, 1.98], [12, 0.25, 0], [13, 0.75, -0.3]],
+    pads: [[1, 0.17, 0.44], [2, 0.35, -0.45], [6, 0.3, 0.35], [7, 0.3, 1.98], [12, 0.25, 0], [13, 0.75, -0.3]],
     palette: {
       skyTop: '#5b3a8c', skyMid: '#f07a4a', skyLow: '#ffd27a', haze: '#ffcf9a',
       seaFar: '#2a9fb0', seaNear: '#0f7f95', sun: '#fff2c4',
